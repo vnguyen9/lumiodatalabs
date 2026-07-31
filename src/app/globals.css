@@ -1,0 +1,81 @@
+/* ---------------------------------------------------------------
+   Lumio Data Labs — design tokens
+
+   The page commits to one visual world on purpose: a dark room with a
+   single warm light in it. There is no light theme, so the palette is
+   defined once rather than swapped per theme.
+   --------------------------------------------------------------- */
+
+:root {
+  /* Ground — a blue-black, not a pure black. Cold shadow under a warm lamp. */
+  --ground: #08090d;
+
+  /* The lamp. Tungsten, from hot core out to deep umber. */
+  --lamp-core: #ffe2b2;
+  --lamp: #f3b45c;
+
+  /* Type */
+  --text: #f2eee6;
+  --text-muted: #8c8578;
+  --text-dim: #4e5464;
+
+  --pad: clamp(24px, 5vw, 64px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* The custom cursor replaces the native one, but only where a real pointer
+   exists — never on touch, where hiding it would strand the user. */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--lamp);
+  color: var(--ground);
+}
