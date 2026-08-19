@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import { DESCRIPTION, ORG, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Newsreader({
@@ -24,24 +27,23 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const SITE = "https://lumiodatalabs.com";
-const DESCRIPTION =
-  "Years of building data systems for big tech and the Fortune 100. Lumio Data Labs is the nights-and-weekends corner where we build something fun.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
-  title: "Lumio Data Labs",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: ORG,
+    template: `%s`,
+  },
   description: DESCRIPTION,
   openGraph: {
-    title: "Lumio Data Labs",
+    title: ORG,
     description: DESCRIPTION,
-    url: SITE,
-    siteName: "Lumio Data Labs",
+    url: SITE_URL,
+    siteName: ORG,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumio Data Labs",
+    title: ORG,
     description: DESCRIPTION,
   },
 };
@@ -59,7 +61,11 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

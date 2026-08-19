@@ -1,0 +1,128 @@
+/* Shared by the text pages (/contact, /privacy). */
+
+.page {
+  padding: clamp(52px, 8vw, 96px) var(--pad) clamp(72px, 10vw, 120px);
+}
+
+.inner {
+  max-width: 760px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lamp);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f5f1ea;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 24px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.72;
+  color: var(--text-body);
+}
+
+.body {
+  margin-top: clamp(36px, 5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 44px);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.blockTitle {
+  font-size: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.block p {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--text-body);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.list li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lamp);
+  opacity: 0.55;
+}
+
+.mail {
+  align-self: flex-start;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(15px, 1.8vw, 19px);
+  letter-spacing: 0.03em;
+  color: #f5f1ea;
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(243, 180, 92, 0.45);
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.mail:hover {
+  color: var(--lamp);
+  border-bottom-color: var(--lamp);
+}
+
+.entity {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--text);
+}
+
+.meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 28px;
+}

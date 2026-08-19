@@ -4,12 +4,14 @@ import { useEffect, useRef } from "react";
 import styles from "./LightField.module.css";
 
 /**
- * The page's one interactive idea.
+ * The hero's one interactive idea.
  *
- * A field of data marks already fills the screen, but it sits in the dark.
- * The cursor is a tungsten lamp: only what falls inside its throw becomes
- * legible, and marks lit at the same time wire themselves together into a
- * small graph. Stealth is the mechanic, not just the copy.
+ * A field of data marks already fills the hero, but it sits in the dark. The
+ * cursor is a tungsten lamp: only what falls inside its throw becomes legible,
+ * and marks lit at the same moment wire themselves together into a small graph.
+ *
+ * Scoped to the hero rather than the viewport — the page scrolls now, and a
+ * fixed canvas would sit behind the body copy and wreck its legibility.
  */
 
 type Mark = {
@@ -26,7 +28,7 @@ const GAP = 27;
 const LINK_DIST_SQ = 2200;
 const MAX_DPR = 2;
 
-/** Deterministic jitter — the field looks identical on every load and on the server. */
+/** Deterministic jitter — the field looks identical on every load. */
 function makeField(width: number, height: number): Mark[] {
   const marks: Mark[] = [];
   let seed = 20260731;
@@ -47,13 +49,15 @@ function makeField(width: number, height: number): Mark[] {
 }
 
 export default function LightField() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const root = rootRef.current;
     const canvas = canvasRef.current;
     const cursor = cursorRef.current;
-    if (!canvas || !cursor) return;
+    if (!root || !canvas || !cursor) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -67,16 +71,17 @@ export default function LightField() {
     let radius = 250;
     let marks: Mark[] = [];
 
-    // Eased position trails the raw pointer; `has` stays false until the
-    // visitor actually moves, so the lamp drifts on its own before then and
-    // on touch devices, where there is no cursor at all.
+    // Eased position trails the raw pointer. `has` stays false until the
+    // visitor actually moves inside the hero, so the lamp drifts on its own
+    // before then and on touch devices, where there is no cursor at all.
     const pointer = { x: 0.5, y: 0.44, toX: 0.5, toY: 0.44, has: false };
     let drift = 0;
-    let boot = 0;
+    let started = 0;
     let frame = 0;
+    let running = false;
 
     function measure() {
-      const rect = canvas!.getBoundingClientRect();
+      const rect = root!.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       width = rect.width;
       height = rect.height;
@@ -88,7 +93,6 @@ export default function LightField() {
     }
 
     function draw() {
-      // Ease toward the pointer; with reduced motion, snap instead of trail.
       drift += 0.006;
       if (!pointer.has) {
         pointer.toX = 0.5 + Math.cos(drift * 0.9) * 0.24;
@@ -98,8 +102,13 @@ export default function LightField() {
       pointer.x += (pointer.toX - pointer.x) * ease;
       pointer.y += (pointer.toY - pointer.y) * ease;
 
-      // Lamp warms up once on load rather than snapping on.
-      boot = reduceMotion ? 1 : Math.min(1, boot + 0.014);
+      // Lamp warms up once on load rather than snapping on. Measured against
+      // the clock, not a frame count, so the ramp takes the same 1.2s on a
+      // 60Hz and a 120Hz display — and a tab that was throttled or backgrounded
+      // during the warmup comes back already lit instead of creeping up.
+      const now = performance.now();
+      if (!started) started = now;
+      const boot = reduceMotion ? 1 : Math.min(1, (now - started) / 1200);
       const warmup = boot * boot;
 
       const cx = pointer.x * width;
@@ -170,10 +179,43 @@ export default function LightField() {
       frame = requestAnimationFrame(draw);
     }
 
+    // The loop runs only when the hero is actually on screen in a visible tab.
+    let onScreen = true;
+    let tabVisible = true;
+
+    function start() {
+      if (running) return;
+      running = true;
+      frame = requestAnimationFrame(draw);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(frame);
+    }
+
+    function sync() {
+      if (onScreen && tabVisible) start();
+      else stop();
+    }
+
+    // Pointer coordinates are hero-relative. Outside the hero the lamp hands
+    // itself back to the idle drift and the custom cursor disappears, so the
+    // native cursor is the only one visible over the readable part of the page.
     function track(clientX: number, clientY: number) {
-      pointer.toX = clientX / window.innerWidth;
-      pointer.toY = clientY / window.innerHeight;
-      pointer.has = true;
+      const rect = root!.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width;
+      const y = (clientY - rect.top) / rect.height;
+      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+
+      cursor!.style.opacity = inside ? "1" : "0";
+      if (inside) {
+        pointer.toX = x;
+        pointer.toY = y;
+        pointer.has = true;
+      } else {
+        pointer.has = false;
+      }
     }
 
     const onPointerMove = (e: PointerEvent) => track(e.clientX, e.clientY);
@@ -181,42 +223,47 @@ export default function LightField() {
       const touch = e.touches[0];
       if (touch) track(touch.clientX, touch.clientY);
     };
-    // Leaving the window hands the lamp back to its idle drift.
-    const onPointerOut = (e: PointerEvent) => {
-      if (!e.relatedTarget) pointer.has = false;
-    };
     const onVisibility = () => {
-      cancelAnimationFrame(frame);
-      if (!document.hidden) frame = requestAnimationFrame(draw);
+      tabVisible = !document.hidden;
+      sync();
     };
 
-    const observer = new ResizeObserver(measure);
-    observer.observe(document.documentElement);
+    const resize = new ResizeObserver(measure);
+    resize.observe(root);
+
+    // No reason to burn frames once the hero has scrolled away.
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0 },
+    );
+    seen.observe(root);
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
-    window.addEventListener("pointerout", onPointerOut);
     document.addEventListener("visibilitychange", onVisibility);
 
     measure();
-    frame = requestAnimationFrame(draw);
+    start();
 
     return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
+      stop();
+      resize.disconnect();
+      seen.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   return (
-    <>
-      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-      <div className={styles.vignette} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
-      <div ref={cursorRef} className={styles.cursor} aria-hidden="true" />
-    </>
+    <div ref={rootRef} className={styles.field} aria-hidden="true">
+      <canvas ref={canvasRef} className={styles.canvas} />
+      <div className={styles.vignette} />
+      <div className={styles.grain} />
+      <div ref={cursorRef} className={styles.cursor} />
+    </div>
   );
 }

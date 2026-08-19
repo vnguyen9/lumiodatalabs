@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# business card — contains a personal phone number, keep it out of git history
+/assets/business-card/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

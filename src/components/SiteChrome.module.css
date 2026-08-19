@@ -1,0 +1,176 @@
+/* Header and footer share a file because they share the same quiet register:
+   mono, small, tracked — the same treatment as the labels on the hero. */
+
+/* The header spans the full width and an inner element carries the measure.
+   Putting `margin: 0 auto` on the header itself would cancel the stretch it
+   gets as a flex item of body, collapsing it to fit-content. */
+/* Out of flow at the document origin, so it costs no layout and simply leaves
+   the viewport as soon as the page scrolls. */
+.sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  /* Padding stays constant so the bar never changes height and shifts the
+     page when it gains its background. */
+  padding: 16px var(--pad);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.stuck {
+  /* Opaque enough to stand on its own where backdrop-filter is unsupported. */
+  background-color: rgba(8, 9, 13, 0.82);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom-color: var(--rule-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+
+.headerInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c9bfaf;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wordmark:hover {
+  color: var(--text);
+}
+
+/* A lamp on standby — the same signal the hero uses. */
+.status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 10px 1px rgba(243, 180, 92, 0.7);
+  flex: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.navCta {
+  color: var(--lamp) !important;
+  border-bottom: 1px solid rgba(243, 180, 92, 0.4);
+  padding-bottom: 3px;
+}
+
+/* Secondary links drop away before the wordmark and Contact do. */
+@media (max-width: 700px) {
+  .nav a:not(.navCta) {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.footer {
+  border-top: 1px solid var(--rule-soft);
+  margin-top: auto;
+}
+
+.footerInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 34px var(--pad) 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.entity {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.legal {
+  color: var(--text);
+  letter-spacing: 0.18em;
+}
+
+/* Separator drawn by the layout rather than typed as a character, so the
+   tracked mono face can't close the gap around it. */
+.copyright {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-dim);
+}
+
+.copyright span + span::before {
+  content: "\00b7";
+  margin-right: 14px;
+}
+
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footerNav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerNav a:hover {
+  color: var(--lamp);
+}

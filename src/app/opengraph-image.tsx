@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
+import { EMAIL, HERO_ACCENT, HERO_LEAD, ORG } from "@/lib/site";
 
-export const alt = "Lumio Data Labs";
+export const alt = ORG;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** The share card mirrors the page: one warm light in a dark room. */
+/** The share card mirrors the hero: one warm light in a dark room. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -40,28 +41,26 @@ export default function OpengraphImage() {
               background: "#f3b45c",
             }}
           />
-          Lumio Data Labs
+          {ORG}
         </div>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            maxWidth: 900,
-            fontSize: 62,
-            lineHeight: 1.1,
+            maxWidth: 940,
+            fontSize: 58,
+            lineHeight: 1.12,
             letterSpacing: -1.6,
             color: "#f5f1ea",
           }}
         >
-          <div>We built the data systems behind names you already know.</div>
-          <div style={{ color: "#f3b45c" }}>
-            Now we&rsquo;re building something fun.
-          </div>
+          <div>{HERO_LEAD}</div>
+          <div style={{ color: "#f3b45c" }}>{HERO_ACCENT}</div>
         </div>
 
         <div style={{ display: "flex", fontSize: 25, color: "#8c8578" }}>
-          hello@lumiodatalabs.com
+          {EMAIL}
         </div>
       </div>
     ),
