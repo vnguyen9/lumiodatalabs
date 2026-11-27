@@ -126,3 +126,11 @@
   color: var(--text-dim);
   margin-top: 28px;
 }
+
+/* App art above the eyebrow, e.g. the dice on the Dice, but better pages. */
+.art {
+  display: block;
+  width: min(344px, 78%);
+  height: auto;
+  margin: 0 0 28px -10px;
+}

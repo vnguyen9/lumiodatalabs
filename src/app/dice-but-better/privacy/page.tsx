@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { EMAIL, LEGAL_NAME } from "@/lib/site";
 import styles from "../../prose.module.css";
 
@@ -11,6 +12,14 @@ export default function DicePrivacy() {
   return (
     <main className={styles.page}>
       <div className={styles.inner}>
+        <Image
+          className={styles.art}
+          src="/dice-but-better/dice.png"
+          alt="An ember D12, a jade D20 and a gilded ivory D6"
+          width={688}
+          height={256}
+          priority
+        />
         <p className={styles.eyebrow}>Dice, but better &middot; Privacy</p>
         <h1 className={styles.title}>What the app collects.</h1>
         <p className={styles.lede}>
