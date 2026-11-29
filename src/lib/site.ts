@@ -16,6 +16,13 @@ export const LEGAL_NAME = "LUMIO DATA LABS INC.";
 export const EMAIL = "hello@lumiodatalabs.com";
 export const SITE_URL = "https://lumiodatalabs.com";
 
+/** The consumer app label. Overmade's own site calls itself the app side of
+ * this practice, so the two should point at each other. */
+export const OVERMADE = "Overmade";
+export const OVERMADE_URL = "https://getovermade.com";
+export const OVERMADE_BLURB =
+  "Our own apps ship under Overmade — a separate label for the small, overly finished things we build when nobody has to approve the scope.";
+
 export const DESCRIPTION =
   "Lumio Data Labs is an independent engineering practice building data platforms, machine learning systems, and the cloud infrastructure that carries them.";
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EMAIL, LEGAL_NAME } from "@/lib/site";
+import { EMAIL, LEGAL_NAME, OVERMADE, OVERMADE_URL } from "@/lib/site";
 import styles from "../../prose.module.css";
 
 export const metadata: Metadata = {
@@ -107,7 +107,9 @@ export default function DicePrivacy() {
         </div>
 
         <p className={styles.meta}>
-          {LEGAL_NAME} &middot; Last updated November 2026
+          {LEGAL_NAME} &middot;{" "}
+          <a href={OVERMADE_URL}>{OVERMADE}</a> &middot; Last updated November
+          2026
         </p>
       </div>
     </main>

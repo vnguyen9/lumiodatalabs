@@ -9,6 +9,9 @@ import {
   HERO_LEAD,
   HERO_SUB,
   ORG,
+  OVERMADE,
+  OVERMADE_BLURB,
+  OVERMADE_URL,
   PRINCIPLES,
 } from "@/lib/site";
 import styles from "./page.module.css";
@@ -80,6 +83,19 @@ export default function Home() {
               {ABOUT.map((para) => (
                 <p key={para.slice(0, 40)}>{para}</p>
               ))}
+
+              <div className={styles.overmade}>
+                <h3 className={styles.asideTitle}>Also from us</h3>
+                <p className={styles.asideBody}>{OVERMADE_BLURB}</p>
+                <a
+                  className={styles.mail}
+                  href={OVERMADE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {OVERMADE} ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>

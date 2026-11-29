@@ -223,6 +223,17 @@
   color: var(--text-body);
 }
 
+/* Sibling-label note at the foot of the About column. */
+.overmade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
 @media (max-width: 800px) {
   .about {
     grid-template-columns: 1fr;

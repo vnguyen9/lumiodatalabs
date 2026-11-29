@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { EMAIL, LEGAL_NAME } from "@/lib/site";
+import { EMAIL, LEGAL_NAME, OVERMADE, OVERMADE_URL } from "@/lib/site";
 import styles from "../../prose.module.css";
 
 export const metadata: Metadata = {
@@ -85,10 +85,20 @@ export default function DiceSupport() {
               in the <Link href="/dice-but-better/privacy">privacy policy</Link>.
             </p>
           </section>
+
+          <section className={styles.block}>
+            <h2 className={styles.blockTitle}>Where the app lives</h2>
+            <p>
+              The dice, and everything else out of the same workshop, are at{" "}
+              <a href={OVERMADE_URL}>getovermade.com</a> &mdash; the {OVERMADE}{" "}
+              label, run by {LEGAL_NAME}
+            </p>
+          </section>
         </div>
 
         <p className={styles.meta}>
-          {LEGAL_NAME} &middot; {EMAIL}
+          {LEGAL_NAME} &middot; <a href={OVERMADE_URL}>{OVERMADE}</a> &middot;{" "}
+          {EMAIL}
         </p>
       </div>
     </main>

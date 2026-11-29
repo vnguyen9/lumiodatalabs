@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAIL, LEGAL_NAME } from "@/lib/site";
+import { EMAIL, LEGAL_NAME, OVERMADE, OVERMADE_URL } from "@/lib/site";
 import styles from "./SiteChrome.module.css";
 
 export default function SiteFooter() {
@@ -18,6 +18,9 @@ export default function SiteFooter() {
         <nav className={styles.footerNav} aria-label="Footer">
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <Link href="/#contact">Contact</Link>
+          <a href={OVERMADE_URL} target="_blank" rel="noreferrer">
+            {OVERMADE} ↗
+          </a>
           <Link href="/privacy">Privacy</Link>
         </nav>
       </div>
